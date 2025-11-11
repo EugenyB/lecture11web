@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/dist/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.13.1/font/bootstrap-icons.min.css}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}" type="text/css">
+</head>
+<body>
+    <form th:action="${student.id == null ? '/add_student' : '/update'}" th:object="${student}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+        <label for="name">Name</label>
+        <input id="name" type="text" th:field="*{name}"/><br/>
+        <label for="age">Age</label>
+        <input id="age" type="number" th:field="*{age}"/><br/>
+
+        <label for="rating">Rating</label>
+        <input id="rating" type="number" th:field="*{rating}" step="any"/><br/>
+        <div th:if="${student.id} != null">
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-pencil"></i> Update
+            </button><a href="/students" class="btn btn-warning">Cancel</a>
+        </div>
+        <div th:if="${student.id} == null">
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-plus"></i> Add
+            </button>
+            <a href="/students" class="btn btn-warning">
+                <i class="bi bi-circle"></i> Cancel
+            </a>
+        </div>
+    </form>
+</body>
+</html>
